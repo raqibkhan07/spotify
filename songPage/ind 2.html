@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>play song page </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://kit.fontawesome.com/c4254e24a8.js" crossorigin="anonymous"></script>
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            font-family: 'poppins', sans-serif;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+
+        }
+
+        .Music-player {
+            background-color: pink;
+            width: 400px;
+            padding: 25px 35px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        nav .circle {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            background-color: #fff;
+            color: #f53192;
+            box-shadow: 0 5px 10px rgba(255, 26, 26, 0.22);
+        }
+
+        .song-img {
+            width: 300px;
+            border-radius: 50%;
+            border: 8px solid #fff;
+            box-shadow: 0 10px 60px rgba(255, 26, 26, 0.22);
+        }
+
+        .Music-player h1 {
+            font-size: 16px;
+            font-weight: 400;
+            color: #333;
+            margin-top: 20px;
+        }
+
+        .Music-player p {
+            font-size: 14px;
+            color: #333;
+        }
+
+        #progress {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background-color: #f53192;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 40px 0;
+        }
+
+        #progress::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            background-color: #f53192;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 5px rgba(255, 26, 26, 0.22);
+
+        }
+
+        .controls div {
+            width: 60px;
+            height: 60px;
+            margin: 20px;
+            background-color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #f53192;
+            box-shadow: 0 10px 20px rgba(255, 26, 26, 0.22);
+            cursor: pointer;
+
+        }
+
+        .controls div:nth-child(2) {
+            transform: scale(1.5);
+            background-color: #f53192;
+            color: #fff;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="Music-player">
+            <nav>
+                <div class="circle">
+                   <a href="main/index.html"> <i class="fa-solid fa-angle-left"></i></a>
+                </div>
+                <div class="circle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </nav>
+            <img src="song img/india's2.jpg" class="song-img">
+            <h1>ANIMAL:Pehle Bhi Main(mp3 song)</h1>
+            <p>Ranbir Kapoor,Tripti Dimri</p>
+
+            <audio id="song">
+                <source src="song/ANIMAL_Pehle Bhi Main(Full Video) _ Ranbir Kapoor,Tripti Dimri _Sandeep V _Vishal M,Raj S _Bhushan K.mp3" type="audio/mpeg">
+            </audio>
+            <input type="range" value="0" id="progress">
+
+            <div class="controls">
+                <div><i class="fa-solid fa-backward"></i></div>
+                <div><i class="fa-solid fa-play" id="ctrlIcon"></i></div>
+                <div><i class="fa-solid fa-forward"></i></div>
+            </div>
+
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    let progress = document.getElementById("progress");
+                    let song = document.getElementById("song");
+                    let ctrlIcon = document.getElementById("ctrlIcon");
+
+                    song.onloadedmetadata = function () {
+                        progress.max = song.duration;
+                        progress.value = song.currentTime;
+                    };
+
+                    song.addEventListener("timeupdate", function () {
+                        progress.value = song.currentTime;
+                    });
+
+                    progress.addEventListener("input", function () {
+                        song.currentTime = progress.value;
+                    });
+
+                    function playPause() {
+                        if (ctrlIcon.classList.contains("fa-pause")) {
+                            song.pause();
+                            ctrlIcon.classList.remove("fa-pause");
+                            ctrlIcon.classList.add("fa-play");
+                        } else {
+                            song.play();
+                            ctrlIcon.classList.add("fa-pause");
+                            ctrlIcon.classList.remove("fa-play");
+                        }
+                    }
+
+                    // Optional: attach playPause to a button click
+                    ctrlIcon.addEventListener("click", playPause);
+                });
+            </script>
+
+
+        </div>
+    </div>
+</body>
+
+</html>
